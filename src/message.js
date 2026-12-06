@@ -31,7 +31,8 @@ class TextMessage extends Message {
   // text - A String message.
   // id   - A String of the message ID.
   // mention - A mention data of the message. (optional)
-  constructor (user, text, id, mention) {
+  // type - A String of the original message type given by the adapter. (optional)
+  constructor (user, text, id, mention, type) {
     super(user)
     this.text = text
     this.id = id
@@ -39,6 +40,9 @@ class TextMessage extends Message {
       this.mentionAll = mention.all || false
       this.mentionMe = mention.me || false
       this.mentions = mention.data || []
+    }
+    if (type != null) {
+      this.type = type
     }
   }
 

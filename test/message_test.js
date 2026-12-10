@@ -51,6 +51,18 @@ describe('Message', function () {
           expect(testMessage.mentions).to.be.deep.equal([{ user: { id: 2 } }])
         })
       )
+
+      describe('#type', function () {
+        it('sets the type passed in', function () {
+          const testMessage = new TextMessage(this.user, 'message123', 'mid-1', undefined, 'text')
+          expect(testMessage.type).to.equal('text')
+        })
+
+        it('is not set when the type is not passed in', function () {
+          const testMessage = new TextMessage(this.user, 'message123', 'mid-1')
+          expect(testMessage).to.not.have.property('type')
+        })
+      })
     })
   })
 })

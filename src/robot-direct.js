@@ -24,6 +24,21 @@ const _map = (msg, callback) => {
   return cb(null, url)
 }
 
+// NOTE: A text message can have the same JSON as these messages, so the type
+// of the original message is checked as well when the adapter gives it.
+const expectedTypes = new Map([
+  ['file', ['file', 'textMultipleFile']],
+  ['files', ['textMultipleFile']]
+])
+
+const _isExpectedType = (prop, type) => {
+  const types = expectedTypes.get(prop)
+  if (types && type != null) {
+    return types.includes(type)
+  }
+  return true
+}
+
 // public:
 const jsonMatcher = (prop, options, callback) => {
   if (!callback) {
@@ -67,7 +82,7 @@ const jsonMatcher = (prop, options, callback) => {
   const cb = (msg) => {
     try {
       const json = JSON.parse(msg.match[1])
-      if (checker(json)) {
+      if (_isExpectedType(prop, msg.message.type) && checker(json)) {
         msg.json = json
         callback(msg)
       }
